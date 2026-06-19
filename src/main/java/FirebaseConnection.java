@@ -22,7 +22,6 @@ public class FirebaseConnection {
             FirebaseApp.initializeApp(options);
 
             System.out.println("Firebase was successfully initialised");
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

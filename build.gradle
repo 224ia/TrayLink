@@ -1,24 +1,34 @@
 plugins {
     id 'java'
+    id 'application'
+    id 'com.gradleup.shadow' version '9.0.0'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
-group = 'org.example'
+group = 'org.bytecraft'
 version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
 }
 
-dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+javafx {
+    version = "26"
+    modules = [ 'javafx.controls', 'javafx.fxml' ]
+}
 
+application {
+    mainClass = 'Main'
+}
+
+dependencies {
     implementation 'com.google.firebase:firebase-admin:9.4.3'
     implementation 'org.slf4j:slf4j-simple:2.0.13'
     implementation 'io.netty:netty-all:4.1.132.Final'
 }
 
-test {
-    useJUnitPlatform()
+jar {
+    manifest {
+        attributes 'Main-Class': 'Main'
+    }
 }
