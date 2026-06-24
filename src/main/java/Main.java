@@ -1,8 +1,4 @@
-import com.google.firebase.database.*;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class Main extends Application {
@@ -11,32 +7,18 @@ public class Main extends Application {
     }
 
     @Override
-    public void init() throws Exception {
+    public void init() {
         FirebaseConnection.init();
     }
 
     @Override
     public void start(Stage stage) throws Exception {
-        TrayWindow.createTrayWindow(600, 400, "tray_window.fxml");
+        Logger.setDebugMode(true);
 
-        Parent root = FXMLLoader.load(getClass().getResource("main_window.fxml"));
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
+        MainWindow.createMainWindow(stage, "main_window.fxml");
+        TrayWindow.createTrayWindow("tray_window.fxml");
+        FirebaseConnection.addChatEvent(TrayWindow::updateMessage);
 
-        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("chat");
-        ref.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(DataSnapshot dataSnapshot) {
-                String text = dataSnapshot.getValue(String.class);
-                TrayWindow.updateText(text);
-            }
-
-            @Override
-            public void onCancelled(DatabaseError databaseError) {
-                System.err.println("Fail");
-            }
-        });
-
-        stage.show();
+        MainWindow.show();
     }
 }

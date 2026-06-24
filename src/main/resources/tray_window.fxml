@@ -1,21 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="TrayWindowController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="125.0" prefWidth="600.0" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="TrayWindowController">
    <children>
-      <Text layoutX="67.0" layoutY="333.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Message:">
-         <font>
-            <Font size="25.0" />
-         </font>
-      </Text>
-      <Label fx:id="outputTextLabel" layoutX="183.0" layoutY="306.0" prefHeight="33.0" prefWidth="287.0" text="Label">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
+      <BorderPane layoutX="-10.0" layoutY="-6.0" prefHeight="422.0" prefWidth="612.0" style="-fx-background-color: rgb(222, 222, 222); -fx-background-radius: 12; -fx-border-color: rgb(185, 185, 185); -fx-border-width: 8; -fx-border-radius: 12;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <top>
+            <StackPane prefHeight="65.0" prefWidth="584.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="You've got new message:" textAlignment="CENTER" wrappingWidth="428.67333984375">
+                     <font>
+                        <Font name="System Bold" size="30.0" />
+                     </font>
+                  </Text>
+               </children>
+            </StackPane>
+         </top>
+         <bottom>
+            <StackPane prefHeight="46.0" prefWidth="584.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label fx:id="outputTextLabel" alignment="CENTER" prefHeight="33.0" prefWidth="551.0" text="Label" textAlignment="CENTER">
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+         </bottom>
+         <center>
+            <VBox alignment="CENTER" prefHeight="128.0" prefWidth="584.0" spacing="20.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Separator fx:id="separator" pickOnBounds="false" prefHeight="0.0" prefWidth="584.0" />
+                  <ImageView fx:id="imageView" fitHeight="249.0" fitWidth="446.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@default.png" />
+                     </image>
+                  </ImageView>
+                  <Separator prefWidth="200.0" />
+               </children>
+            </VBox>
+         </center>
+      </BorderPane>
    </children>
 </AnchorPane>
